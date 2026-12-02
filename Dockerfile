@@ -4,7 +4,7 @@
 # ---- build birdscaled --------------------------------------------------------
 # tailscale.com v1.104.4 requires Go >= 1.27.3 (checked: golang:1.27.3-trixie exists on Docker Hub).
 # Runs on the build host's architecture and cross-compiles (no QEMU needed for the Go build).
-FROM --platform=$BUILDPLATFORM golang:1.27.3-trixie AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
